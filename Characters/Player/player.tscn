@@ -9,6 +9,8 @@ size = Vector2(102.49999, 171)
 
 [node name="player" type="CharacterBody2D" unique_id=2000575875]
 scale = Vector2(0.5, 0.5)
+collision_mask = 4
+motion_mode = 1
 script = ExtResource("1_kqmy0")
 
 [node name="dev" parent="." unique_id=2109203269 instance=ExtResource("2_kqmy0")]

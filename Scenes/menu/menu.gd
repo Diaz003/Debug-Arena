@@ -25,7 +25,8 @@ func _show_options() -> void:
 	options_panel.visible = true
 
 func _on_play_button_pressed() -> void:
-	get_tree().paused = false  
+	get_tree().paused = false
+	GameState.current_level = 1
 	if MusicPlayer.playing:
 		await MusicPlayer.stop_music()
 	await SceneTransition.fade_to_scene("res://Scenes/main/main.tscn")

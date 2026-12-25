@@ -8,6 +8,10 @@
 [ext_resource type="Script" uid="uid://y62rft1oql55" path="res://Scenes/main/bugs_spawner.gd" id="5_brlrh"]
 [ext_resource type="PackedScene" uid="uid://c4xjytgj5gyfw" path="res://Characters/enemy/Bug.tscn" id="6_4jhlv"]
 [ext_resource type="PackedScene" uid="uid://doo33h7xoissl" path="res://Scenes/winner/winner.tscn" id="7_b3x3g"]
+[ext_resource type="PackedScene" path="res://Characters/enemy/NullPointer.tscn" id="8_null"]
+[ext_resource type="PackedScene" path="res://Characters/enemy/InfiniteLoop.tscn" id="9_loop"]
+[ext_resource type="PackedScene" path="res://Characters/enemy/SegmentationFault.tscn" id="10_boss"]
+[ext_resource type="PackedScene" path="res://UI/Wave/WaveUI.tscn" id="11_wave"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(1316.5, 79.25)
@@ -39,6 +43,8 @@ grow_horizontal = 1
 grow_vertical = 1
 
 [node name="walls" type="StaticBody2D" parent="." unique_id=2058272742]
+collision_layer = 4
+collision_mask = 0
 
 [node name="Walls_Lower" type="CollisionShape2D" parent="walls" unique_id=891707837]
 position = Vector2(576.25, 689.375)
@@ -62,6 +68,8 @@ position = Vector2(632, 678)
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=28057387]
 
+[node name="WaveUI" parent="UILayer" instance=ExtResource("11_wave")]
+
 [node name="PauseMenu" parent="UILayer" unique_id=1241082772 instance=ExtResource("4_jjvhh")]
 visible = false
 anchors_preset = -1
@@ -75,6 +83,9 @@ grow_vertical = 1
 [node name="BugsSpawner" type="Node2D" parent="." unique_id=1425897858]
 script = ExtResource("5_brlrh")
 bug_scene = ExtResource("6_4jhlv")
+null_pointer_scene = ExtResource("8_null")
+infinite_loop_scene = ExtResource("9_loop")
+segmentation_fault_scene = ExtResource("10_boss")
 
 [node name="WinnerOverlay" type="CanvasLayer" parent="." unique_id=232116505]
 visible = false

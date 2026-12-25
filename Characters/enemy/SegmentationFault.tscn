@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Characters/enemy/Bug.tscn" id="1_bug"]
+[ext_resource type="Script" path="res://Characters/enemy/segmentation_fault.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://Characters/enemy/segmentation_fault.png" id="3_sheet"]
+[ext_resource type="Shader" path="res://Characters/enemy/segments.gdshader" id="4_shader"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0"]
+atlas = ExtResource("3_sheet")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("3_sheet")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("3_sheet")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_walk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_segments"]
+shader = ExtResource("4_shader")
+shader_parameter/breakage = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(100, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
+size = Vector2(104, 100)
+
+[node name="SegmentationFault" instance=ExtResource("1_bug")]
+script = ExtResource("2_script")
+collision_mask = 4
+speed = 55.0
+max_health = 120
+damage = 20
+color = Color(0.59, 0.02, 0.12, 1)
+
+[node name="HealthBar" parent="." index="0"]
+self_modulate = Color(1, 1, 1, 0)
+
+[node name="AnimatedSprite2D" parent="." index="1"]
+sprite_frames = SubResource("SpriteFrames_walk")
+material = SubResource("ShaderMaterial_segments")
+position = Vector2(-6, -8)
+scale = Vector2(4, 4)
+
+[node name="CollisionShape2D" parent="." index="2"]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="CollisionShape2D" parent="HitArea" index="0"]
+shape = SubResource("RectangleShape2D_hit")
+
+[node name="Lane" type="Line2D" parent="." index="4"]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 96.0
+default_color = Color(1, 0.1, 0.2, 0.22)
