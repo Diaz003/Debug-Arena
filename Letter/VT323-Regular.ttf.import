@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://biev7coe5ekht"
-path="res://.godot/imported/ARCADECLASSIC.TTF-eb71a226f2174737f5e0f18a72833b55.fontdata"
+uid="uid://6oe163a2wx16"
+path="res://.godot/imported/VT323-Regular.ttf-8c8c22092a023db1f3b091e5976be09a.fontdata"
 
 [deps]
 
-source_file="res://Letter/ARCADECLASSIC.TTF"
-dest_files=["res://.godot/imported/ARCADECLASSIC.TTF-eb71a226f2174737f5e0f18a72833b55.fontdata"]
+source_file="res://Letter/VT323-Regular.ttf"
+dest_files=["res://.godot/imported/VT323-Regular.ttf-8c8c22092a023db1f3b091e5976be09a.fontdata"]
 
 [params]
 

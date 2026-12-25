@@ -31,6 +31,7 @@ func spawn_bugs(group: Dictionary, player: Node2D) -> Array[Node]:
 	for kind in group:
 		for i in range(group[kind]):
 			var bug: Node2D = scenes[kind].instantiate()
+			bug.kind = kind
 			bug.position = find_place(player.global_position, min_distance, max_distance)
 			add_child(bug)
 			bugs.append(bug)

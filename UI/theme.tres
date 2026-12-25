@@ -1,0 +1,67 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://Letter/PressStart2P-Regular.ttf" id="1_neon"]
+[ext_resource type="FontFile" path="res://Letter/VT323-Regular.ttf" id="2_text"]
+[ext_resource type="Texture2D" uid="uid://cqick4oa35ns3" path="res://UI/Buttons/boton_normal.png" id="3_normal"]
+[ext_resource type="Texture2D" uid="uid://c7ui3ap2nl1bf" path="res://UI/Buttons/boton_hover.png" id="4_hover"]
+
+[sub_resource type="StyleBoxTexture" id="Normal"]
+content_margin_left = 24.0
+content_margin_top = 8.0
+content_margin_right = 24.0
+content_margin_bottom = 8.0
+texture = ExtResource("3_normal")
+texture_margin_left = 14.0
+texture_margin_top = 12.0
+texture_margin_right = 24.0
+texture_margin_bottom = 14.0
+axis_stretch_horizontal = 2
+
+[sub_resource type="StyleBoxTexture" id="Chosen"]
+content_margin_left = 24.0
+content_margin_top = 8.0
+content_margin_right = 24.0
+content_margin_bottom = 8.0
+texture = ExtResource("4_hover")
+texture_margin_left = 14.0
+texture_margin_top = 12.0
+texture_margin_right = 24.0
+texture_margin_bottom = 14.0
+axis_stretch_horizontal = 2
+
+[sub_resource type="StyleBoxTexture" id="Panel"]
+content_margin_left = 32.0
+content_margin_top = 22.0
+content_margin_right = 32.0
+content_margin_bottom = 22.0
+texture = ExtResource("3_normal")
+texture_margin_left = 14.0
+texture_margin_top = 12.0
+texture_margin_right = 24.0
+texture_margin_bottom = 14.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[resource]
+default_font = ExtResource("2_text")
+default_font_size = 32
+Button/colors/font_color = Color(0.1764706, 1, 0.94509804, 1)
+Button/colors/font_focus_color = Color(1, 0.55, 1, 1)
+Button/colors/font_hover_color = Color(1, 0.55, 1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.55, 1, 1)
+Button/colors/font_pressed_color = Color(1, 0.55, 1, 1)
+Button/font_sizes/font_size = 16
+Button/fonts/font = ExtResource("1_neon")
+Button/styles/focus = SubResource("Chosen")
+Button/styles/hover = SubResource("Chosen")
+Button/styles/normal = SubResource("Normal")
+Button/styles/pressed = SubResource("Chosen")
+Label/colors/font_color = Color(0.8, 0.94, 1, 1)
+Label/colors/font_outline_color = Color(0.02, 0.035, 0.08, 1)
+Label/constants/outline_size = 8
+Neon/base_type = &"Label"
+Neon/colors/font_color = Color(0.1764706, 1, 0.94509804, 1)
+Neon/font_sizes/font_size = 16
+Neon/fonts/font = ExtResource("1_neon")
+PanelContainer/styles/panel = SubResource("Panel")
+VBoxContainer/constants/separation = 14

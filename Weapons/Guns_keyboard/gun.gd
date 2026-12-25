@@ -44,6 +44,7 @@ func play_shoot() -> void:
 	Sfx.play("shoot")
 
 func shoot_bullet() -> void:
+	GameState.shots += 1
 	var bullet := BulletScene.instantiate()
 	bullet.global_position = _bullet_start()
 	# Sale hacia donde apunta el arma, aunque el ratón esté pegado al jugador

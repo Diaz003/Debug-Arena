@@ -1,29 +1,25 @@
-# Debug Arena
+<p align="center"><img src="docs/portada.webp" alt="Debug Arena: el programador dispara a los bugs con un teclado" width="100%"></p>
 
-Juego 2D de disparos por oleadas, hecho con Godot 4. Eres un programador atrapado en su propio código: acaba con los bugs antes de que acaben contigo.
+<p align="center">Eres un programador atrapado en su propio código.<br>Acaba con los bugs antes de que acaben contigo.</p>
 
-![Una partida: el programador, armado con un teclado, contra los bugs y contra el jefe](docs/partida.webp)
+<p align="center"><img src="docs/partida.webp" alt="Una partida: tres oleadas, el jefe y la pantalla de victoria" width="100%"></p>
+
+## Los bugs
+
+<p align="center">
+<img src="docs/bug.webp" width="49%" alt="Oleada 1, Bug: va derecho a por ti">
+<img src="docs/null-pointer.webp" width="49%" alt="Oleada 2, Null Pointer: desaparece y sale por otro lado">
+<img src="docs/infinite-loop.webp" width="49%" alt="Oleada 3, Infinite Loop: corre mucho, pero gira mal">
+<img src="docs/segmentation-fault.webp" width="49%" alt="Jefe final, Segmentation Fault: embiste, escupe y pide ayuda">
+</p>
+
+Son cinco oleadas: en la cuarta salen los tres a la vez. Entre una y otra recuperas algo de vida, y si caes, vuelves a la misma.
 
 ## Cómo se juega
 
-| Qué | Con qué |
-|---|---|
-| Moverse | W A S D |
-| Apuntar | Ratón |
-| Disparar | Clic izquierdo o espacio. Déjalo apretado y dispara solo |
-| Pausa | ESC |
+<p align="center"><img src="docs/controles.webp" alt="W A S D para moverte, el ratón para apuntar, clic o espacio para disparar y ESC para la pausa" width="100%"></p>
 
-Son cinco oleadas. Al acabar cada una recuperas algo de vida, y si caes, *RETRY* te devuelve a la misma.
-
-## Los enemigos
-
-| Enemigo | Sale en | Qué hace |
-|---|:---:|---|
-| Bug | 1 | Lento, pero no para. Aguanta tres tiros |
-| NullPointer | 2 | Anda a tirones, desaparece y sale por otro lado |
-| Infinite Loop | 3 | Corre mucho y gira mal: si te mueves, da la vuelta y vuelve |
-| Los tres a la vez | 4 | Entran en tres tandas |
-| Segmentation Fault | 5 | El jefe. Embiste, escupe balas y pide ayuda. La franja roja te dice por dónde va a pasar |
+Deja el botón apretado y dispara solo. **F11** lo pone a pantalla completa, y los menús también van con las flechas e **INTRO**.
 
 ## Cómo se abre
 
@@ -37,37 +33,19 @@ Son cinco oleadas. Al acabar cada una recuperas algo de vida, y si caes, *RETRY*
 |---|---|
 | `Scenes/main/bugs_spawner.gd` | Qué sale en cada oleada. Para cambiarlas basta con tocar esa lista |
 | `Scenes/main/main.gd` | La partida: oleadas, victoria y derrota |
-| `Characters/enemy/bug.gd` | El enemigo base. Los demás parten de él y solo cambian cómo se mueven |
+| `Characters/enemy/` | Los bugs. Todos parten de `bug.gd` y solo cambian cómo se mueven |
 | `Characters/Player/` y `Weapons/` | El programador y su arma |
+| `UI/` | El marcador, los botones y el resumen del final |
+| `Globals/` | Lo que dura toda la partida: opciones, sonidos y cambios de pantalla |
 
 ## Créditos
 
-**Música del menú**
-- "Películas y efectos especiales - Drone hostile alien lands ambient background track"  
-  Fuente: Pixabay  
-  Enlace: [https://pixabay.com/es/sound-effects/pel%c3%adculas-y-efectos-especiales-drone-hostile-alien-lands-ambient-background-track-376124/](https://pixabay.com/es/sound-effects/pel%c3%adculas-y-efectos-especiales-drone-hostile-alien-lands-ambient-background-track-376124/)
-
-**Música del juego**
-- "Neon Dreams"  
-  Fuente: Pixabay  
-  Enlace: [https://pixabay.com/music/techno-trance-neon-dreams-227580/](https://pixabay.com/music/techno-trance-neon-dreams-227580/)
-
-**Sonido de derrota**
-- "Musical Game Over"  
-  Autor: [calango_fx_official](https://pixabay.com/es/users/calango_fx_official-52172903/)  
-  Fuente: Pixabay  
-  Enlace: https://pixabay.com/es/sound-effects/musical-game-over-401236/
-
-**Sonido de victoria**
-- "Jingle_Win_00.wav" – [LittleRobotSoundFactory](https://freesound.org/people/LittleRobotSoundFactory/) (Freesound)  
-  Enlace: https://freesound.org/people/LittleRobotSoundFactory/sounds/270528/
-
-**Disparos, golpes y avisos**
-- Hechos para este juego.
-
-**Letra**
-- ArcadeClassic, de Jakob Fischer ([pizzadude.dk](https://www.pizzadude.dk))
-
----
+- **Dibujos:** pixel art con Pixelorama. Los originales son los archivos `.pxo`.
+- **Disparos, golpes y avisos:** hechos para este juego.
+- **Música del menú:** [Drone hostile alien lands ambient background track](https://pixabay.com/es/sound-effects/pel%c3%adculas-y-efectos-especiales-drone-hostile-alien-lands-ambient-background-track-376124/), en Pixabay.
+- **Música del juego:** [Neon Dreams](https://pixabay.com/music/techno-trance-neon-dreams-227580/), en Pixabay.
+- **Sonido de derrota:** [Musical Game Over](https://pixabay.com/es/sound-effects/musical-game-over-401236/), de [calango_fx_official](https://pixabay.com/es/users/calango_fx_official-52172903/), en Pixabay.
+- **Sonido de victoria:** [Jingle_Win_00](https://freesound.org/people/LittleRobotSoundFactory/sounds/270528/), de [LittleRobotSoundFactory](https://freesound.org/people/LittleRobotSoundFactory/), en Freesound.
+- **Letras:** [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) y [VT323](https://fonts.google.com/specimen/VT323), con licencia OFL.
 
 Hecho como trabajo de clase.

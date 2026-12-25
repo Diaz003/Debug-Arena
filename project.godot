@@ -13,6 +13,8 @@ config_version=5
 config/name="Debug Arena"
 run/main_scene="res://Scenes/menu/menu.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
+boot_splash/bg_color=Color(0.02, 0.035, 0.08, 1)
+boot_splash/show_image=false
 config/icon="res://icon.svg"
 
 [audio]
@@ -21,6 +23,7 @@ buses/default_bus_layout="res://default_bus_layout.tres"
 
 [autoload]
 
+Settings="*res://Globals/settings.gd"
 MusicPlayer="*res://Audio/music_player.tscn"
 GameState="*res://Globals/game_state.gd"
 SceneTransition="*res://Globals/SceneTransition.tscn"
@@ -77,4 +80,5 @@ menu={
 
 [rendering]
 
+environment/defaults/default_clear_color=Color(0.02, 0.035, 0.08, 1)
 rendering_device/driver.windows="d3d12"

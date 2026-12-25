@@ -1,0 +1,262 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://hj5c8ra101al" path="res://UI/Hud/hud.gd" id="1_hud"]
+[ext_resource type="Script" uid="uid://bhrb8yfclhl8g" path="res://UI/block_bar.gd" id="2_block_bar"]
+[ext_resource type="Script" uid="uid://b1df6p7gry1fj" path="res://UI/walker.gd" id="3_walker"]
+[ext_resource type="Texture2D" path="res://Characters/Dev/Movimientos/idle.png" id="4_idle"]
+[ext_resource type="Theme" path="res://UI/theme.tres" id="5_theme"]
+
+[sub_resource type="Gradient" id="Gradient_hurt"]
+offsets = PackedFloat32Array(0.5, 1)
+colors = PackedColorArray(1, 0.1, 0.2, 0, 1, 0.05, 0.15, 0.85)
+
+[sub_resource type="GradientTexture2D" id="Texture_hurt"]
+gradient = SubResource("Gradient_hurt")
+width = 288
+height = 162
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1.15, 0.5)
+
+[sub_resource type="AtlasTexture" id="Atlas_face"]
+atlas = ExtResource("4_idle")
+region = Rect2(0, 0, 171, 141)
+
+[node name="Hud" type="Control"]
+texture_filter = 1
+theme = ExtResource("5_theme")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="Hurt" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("Texture_hurt")
+expand_mode = 1
+
+[node name="Top" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1152.0
+offset_bottom = 57.0
+mouse_filter = 2
+color = Color(0.02, 0.035, 0.08, 1)
+
+[node name="Line" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 57.0
+offset_right = 1152.0
+offset_bottom = 60.0
+mouse_filter = 2
+color = Color(0.1764706, 1, 0.94509804, 1)
+
+[node name="Glow" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 60.0
+offset_right = 1152.0
+offset_bottom = 64.0
+mouse_filter = 2
+color = Color(0.1764706, 1, 0.94509804, 0.25)
+
+[node name="Face" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 5.0
+offset_right = 73.0
+offset_bottom = 52.0
+mouse_filter = 2
+texture = SubResource("Atlas_face")
+expand_mode = 1
+
+[node name="Life" type="Control" parent="."]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 18.0
+offset_right = 345.0
+offset_bottom = 38.0
+mouse_filter = 2
+script = ExtResource("2_block_bar")
+max_value = 100.0
+value = 100.0
+drains = true
+
+[node name="LifeLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 354.0
+offset_top = 18.0
+offset_right = 418.0
+offset_bottom = 38.0
+theme_type_variation = &"Neon"
+text = "100"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Wave" type="Control" parent="."]
+layout_mode = 0
+offset_left = 426.0
+offset_top = 0.0
+offset_right = 726.0
+offset_bottom = 57.0
+mouse_filter = 2
+
+[node name="WaveLabel" type="Label" parent="Wave"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 10.0
+offset_right = 300.0
+offset_bottom = 30.0
+theme_type_variation = &"Neon"
+text = "OLEADA 1 DE 5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Steps" type="Control" parent="Wave"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 38.0
+offset_right = 254.0
+offset_bottom = 46.0
+mouse_filter = 2
+script = ExtResource("2_block_bar")
+blocks = 5
+max_value = 5.0
+value = 1.0
+
+[node name="BugsLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 976.0
+offset_top = 18.0
+offset_right = 1076.0
+offset_bottom = 38.0
+theme_type_variation = &"Neon"
+text = "10"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BugIcon" type="Sprite2D" parent="."]
+position = Vector2(1112, 30)
+scale = Vector2(1.5, 1.5)
+script = ExtResource("3_walker")
+
+[node name="Boss" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 426.0
+offset_top = 0.0
+offset_right = 886.0
+offset_bottom = 57.0
+mouse_filter = 2
+
+[node name="BossName" type="Label" parent="Boss"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 8.0
+offset_right = 460.0
+offset_bottom = 28.0
+theme_type_variation = &"Neon"
+theme_override_colors/font_color = Color(1, 0.35, 0.42, 1)
+text = "SEGMENTATION FAULT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BossBar" type="Control" parent="Boss"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 32.0
+offset_right = 460.0
+offset_bottom = 48.0
+mouse_filter = 2
+script = ExtResource("2_block_bar")
+blocks = 30
+max_value = 120.0
+value = 120.0
+color = Color(1, 0.12, 0.25, 1)
+drains = true
+
+[node name="Banner" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 84.0
+offset_right = 1152.0
+offset_bottom = 248.0
+pivot_offset = Vector2(576, 82)
+mouse_filter = 2
+
+[node name="Back" type="ColorRect" parent="Banner"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1152.0
+offset_bottom = 164.0
+mouse_filter = 2
+color = Color(0.02, 0.035, 0.08, 0.88)
+
+[node name="LineTop" type="ColorRect" parent="Banner"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1152.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.1764706, 1, 0.94509804, 1)
+
+[node name="LineBottom" type="ColorRect" parent="Banner"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 161.0
+offset_right = 1152.0
+offset_bottom = 164.0
+mouse_filter = 2
+color = Color(0.1764706, 1, 0.94509804, 1)
+
+[node name="Title" type="Label" parent="Banner"]
+layout_mode = 0
+offset_left = 276.0
+offset_top = 22.0
+offset_right = 876.0
+offset_bottom = 70.0
+theme_type_variation = &"Neon"
+theme_override_font_sizes/font_size = 40
+text = "OLEADA 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Banner"]
+layout_mode = 0
+offset_left = 276.0
+offset_top = 76.0
+offset_right = 876.0
+offset_bottom = 100.0
+theme_type_variation = &"Neon"
+theme_override_colors/font_color = Color(1, 0.55, 1, 1)
+text = "NULL POINTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Does" type="Label" parent="Banner"]
+layout_mode = 0
+offset_left = 276.0
+offset_top = 108.0
+offset_right = 876.0
+offset_bottom = 144.0
+text = "Desaparece y sale por otro lado"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Walkers" type="Node2D" parent="Banner"]
+position = Vector2(576, 86)

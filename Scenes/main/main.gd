@@ -1,9 +1,10 @@
 extends Node2D
 
 const HEAL_BETWEEN_WAVES := 25
-const NAMES := ["BUG", "NULL POINTER", "INFINITE LOOP", "ALL AT ONCE", "SEGMENTATION FAULT"]
+const KINDS := [["bug"], ["null_pointer"], ["infinite_loop"], ["bug", "null_pointer", "infinite_loop"], ["segmentation_fault"]]
 # La arena cambia de color en cada oleada: del azul de siempre al rojo de error
 const COLORS := [Color(1, 1, 1), Color(1.15, 1.15, 1.5), Color(1, 1.4, 0.75), Color(2.7, 1.2, 0.5), Color(2.6, 0.5, 0.55)]
+const CROSSHAIR := preload("res://UI/Cursor/mira.png")
 
 var alive_bugs := 0
 var groups := []   # las tandas que aún no han entrado
@@ -12,12 +13,13 @@ var game_ended := false
 @onready var player: CharacterBody2D = $player
 @onready var arena: Sprite2D = $Sprite2D
 @onready var spawner: Node2D = $BugsSpawner
-@onready var wave_ui: Control = $UILayer/WaveUI
+@onready var hud: Control = $UILayer/Hud
 @onready var pause_menu: Control = $UILayer/PauseMenu
 @onready var winner_overlay: CanvasLayer = $WinnerOverlay
 
 func _ready() -> void:
 	get_tree().paused = false
+	_use_crosshair(true)
 	winner_overlay.visible = false
 	pause_menu.visible = false
 	arena.modulate = COLORS[GameState.current_level - 1]
@@ -29,6 +31,24 @@ func _ready() -> void:
 	if not GameState.tutorial_shown:
 		await show_tutorial()
 	start_wave()
+
+func _process(delta: float) -> void:
+	if not game_ended:
+		GameState.seconds += delta
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_PAUSED, NOTIFICATION_EXIT_TREE:
+			_use_crosshair(false)
+		NOTIFICATION_UNPAUSED:
+			_use_crosshair(true)
+		NOTIFICATION_APPLICATION_FOCUS_OUT:   # si te vas a otra ventana, te espera
+			if is_node_ready() and not game_ended and not get_tree().paused:
+				pause_menu.open()
+
+# Jugando, una mira. En los menús, la flecha de siempre
+func _use_crosshair(on: bool) -> void:
+	Input.set_custom_mouse_cursor(CROSSHAIR if on else null, Input.CURSOR_ARROW, CROSSHAIR.get_size() / 2.0 if on else Vector2.ZERO)
 
 func show_tutorial() -> void:
 	var tutorial := preload("res://Scenes/main/tutorial.tscn").instantiate()
@@ -43,10 +63,12 @@ func start_wave() -> void:
 	if GameState.is_last_level():
 		Sfx.play("boss")
 		# Es grande y embiste desde lejos: la cámara se aleja para que quepa
-		create_tween().tween_property(player.camera, "zoom", Vector2(1.15, 1.15), 1.2)
+		var tween := create_tween().set_parallel()
+		tween.tween_property(player.camera, "zoom", Vector2(1.15, 1.15), 1.2)
+		tween.tween_property(player.camera, "limit_top", -127, 1.2)   # el marcador de arriba sigue sin tapar la sala
 	else:
 		Sfx.play("wave")
-	wave_ui.announce(GameState.current_level, GameState.max_level, NAMES[index])
+	hud.announce(GameState.current_level, GameState.max_level, KINDS[index])
 
 	await _wait(1.4)
 	if not game_ended:
@@ -59,13 +81,14 @@ func _spawn(group: Dictionary) -> void:
 		bug.died.connect(_on_bug_died, CONNECT_DEFERRED)
 		if bug.has_signal("help_wanted"):   # solo lo tiene el jefe
 			bug.help_wanted.connect(_spawn, CONNECT_DEFERRED)
-			bug.health_changed.connect(wave_ui.set_boss_health)
+			bug.health_changed.connect(hud.set_boss_health)
 			bug.died.connect(_on_boss_died, CONNECT_DEFERRED)
-			wave_ui.set_boss_health(bug.health, bug.max_health)
+			hud.set_boss_health(bug.health, bug.max_health)
 	_count_bugs()
 
 func _on_bug_died() -> void:
 	alive_bugs -= 1
+	GameState.bugs += 1
 	_count_bugs()
 	if game_ended:
 		return
@@ -94,6 +117,8 @@ func _on_wave_cleared() -> void:
 func _win() -> void:
 	game_ended = true
 	MusicPlayer.stop_music()
+	hud.calm()
+	create_tween().tween_property(arena, "modulate", COLORS[0], 0.7)   # arreglado: vuelve el azul
 	await _wait(1.0)   # un segundo para ver caer al último
 	winner_overlay.visible = true
 	get_tree().paused = true
@@ -102,14 +127,14 @@ func _on_player_died() -> void:
 	if game_ended:
 		return
 	game_ended = true
-	await SceneTransition.fade_to_scene("res://Scenes/loser/loser.tscn")
+	SceneTransition.fade_to_scene("res://Scenes/loser/loser.tscn")
 
 func _count_bugs() -> void:
 	var left := alive_bugs
 	for group in groups:
 		for kind in group:
 			left += group[kind]
-	wave_ui.set_bugs(left)
+	hud.set_bugs(left)
 
 # Un temporizador que también se para con la pausa
 func _wait(seconds: float) -> void:

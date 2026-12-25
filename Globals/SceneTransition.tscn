@@ -1,15 +1,22 @@
 [gd_scene format=3 uid="uid://c6r8lkhbh8pj0"]
 
 [ext_resource type="Script" uid="uid://cftvhjvrj7lmx" path="res://Globals/scene_transition.gd" id="1_53viq"]
+[ext_resource type="Shader" path="res://Globals/blocks.gdshader" id="2_blocks"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blocks"]
+shader = ExtResource("2_blocks")
+shader_parameter/covered = 0.0
 
 [node name="SceneTransition" type="CanvasLayer" unique_id=1051485823]
+layer = 100
 script = ExtResource("1_53viq")
 
 [node name="Fade" type="ColorRect" parent="." unique_id=1708049409]
+material = SubResource("ShaderMaterial_blocks")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0, 0, 0, 1)
+color = Color(0.02, 0.035, 0.08, 1)

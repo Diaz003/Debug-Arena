@@ -1,14 +1,18 @@
 extends Control
 
+const LEAVE := "Salir al menú"
+const SURE := "¿Seguro?"
+
+@onready var pause_panel: Control = $PausePanel
 @onready var options_panel: Control = $OptionsPanel
 @onready var opciones_ui: Control = $OptionsPanel/Opciones
-@onready var main_buttons: Control = $ButtonsBox
-@onready var pause_title: AnimatedSprite2D = $AnimatedSprite2D
+@onready var resume_button: Button = $PausePanel/Buttons/ResumeButton
+@onready var menu_button: Button = $PausePanel/Buttons/MenuButton
 
 func _ready() -> void:
 	visible = false
-	if opciones_ui and opciones_ui.has_signal("back_pressed"):
-		opciones_ui.back_pressed.connect(_show_pause)
+	opciones_ui.back_pressed.connect(_show_pause)
+	menu_button.focus_exited.connect(menu_button.set_text.bind(LEAVE))
 
 func _input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("menu"):
@@ -28,21 +32,21 @@ func close() -> void:
 	visible = false
 
 func _show_pause() -> void:
-	main_buttons.visible = true
-	pause_title.visible = true
+	pause_panel.visible = true
 	options_panel.visible = false
-
-func _show_options() -> void:
-	main_buttons.visible = false
-	pause_title.visible = false
-	options_panel.visible = true
+	menu_button.text = LEAVE
+	resume_button.choose()
 
 func _on_resume_button_pressed() -> void:
 	close()
 
 func _on_options_button_pressed() -> void:
-	_show_options()
+	pause_panel.visible = false
+	options_panel.visible = true
 
+# La partida no se guarda: antes de perderla, pregunta
 func _on_menu_button_pressed() -> void:
-	get_tree().paused = false
-	await SceneTransition.fade_to_scene("res://Scenes/menu/menu.tscn")
+	if menu_button.text == LEAVE:
+		menu_button.text = SURE
+	else:
+		SceneTransition.fade_to_scene("res://Scenes/menu/menu.tscn")

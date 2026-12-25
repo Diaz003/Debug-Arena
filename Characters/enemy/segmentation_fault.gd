@@ -83,6 +83,7 @@ func _spit() -> void:
 	for i in count:
 		var bullet := BulletScene.instantiate()
 		bullet.from_player = false
+		bullet.kind = kind
 		bullet.speed = 190.0
 		bullet.damage = bullet_damage
 		bullet.color = Color(1, 0.85, 0.35)   # amarillas: sobre el rojo se ven bien

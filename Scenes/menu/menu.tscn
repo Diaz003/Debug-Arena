@@ -1,49 +1,37 @@
 [gd_scene format=3 uid="uid://hu21i88j11kw"]
 
-[ext_resource type="Script" uid="uid://dqq82nv725xog" path="res://Scenes/menu/menu.gd" id="1_1rerr"]
-[ext_resource type="PackedScene" uid="uid://coni7taomi02c" path="res://Scenes/menu/menu_background.tscn" id="2_ku2mk"]
-[ext_resource type="PackedScene" uid="uid://cjdtsy6n7hf1s" path="res://Scenes/title/title.tscn" id="3_etjwi"]
-[ext_resource type="Texture2D" uid="uid://cqick4oa35ns3" path="res://UI/Buttons/boton_normal.png" id="4_7g6em"]
-[ext_resource type="PackedScene" uid="uid://dlg0p3fm8doel" path="res://Scenes/opciones/opciones.tscn" id="4_158mb"]
-[ext_resource type="FontFile" uid="uid://biev7coe5ekht" path="res://Letter/ARCADECLASSIC.TTF" id="4_puqa6"]
-[ext_resource type="Texture2D" uid="uid://c7ui3ap2nl1bf" path="res://UI/Buttons/boton_hover.png" id="5_puqa6"]
+[ext_resource type="Theme" path="res://UI/theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://dqq82nv725xog" path="res://Scenes/menu/menu.gd" id="2_menu"]
+[ext_resource type="PackedScene" uid="uid://coni7taomi02c" path="res://Scenes/menu/menu_background.tscn" id="3_menu_background"]
+[ext_resource type="PackedScene" uid="uid://cjdtsy6n7hf1s" path="res://Scenes/title/title.tscn" id="4_title"]
+[ext_resource type="Texture2D" path="res://Weapons/Guns_keyboard/Gun.png" id="5_gun"]
+[ext_resource type="PackedScene" uid="uid://bqd1aqb03ljcb" path="res://Characters/Dev/Movimientos/dev.tscn" id="6_dev"]
+[ext_resource type="Script" uid="uid://b1df6p7gry1fj" path="res://UI/walker.gd" id="7_walker"]
+[ext_resource type="Script" uid="uid://dfe7x2ufxpiip" path="res://UI/Buttons/neon_button.gd" id="8_neon_button"]
+[ext_resource type="PackedScene" uid="uid://dlg0p3fm8doel" path="res://Scenes/opciones/opciones.tscn" id="9_opciones"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ku2mk"]
-texture = ExtResource("4_7g6em")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_34jek"]
-texture = ExtResource("5_puqa6")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_puqa6"]
-texture = ExtResource("4_7g6em")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0l81c"]
-texture = ExtResource("5_puqa6")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wksr7"]
-texture = ExtResource("4_7g6em")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bro2n"]
-texture = ExtResource("5_puqa6")
-
-[node name="menu" type="Control" unique_id=115816410]
-layout_mode = 3
-anchor_right = 1.001
-anchor_bottom = 1.0
-offset_right = -0.15209961
-offset_bottom = -4.0
-script = ExtResource("1_1rerr")
-
-[node name="MenuBackground" parent="." unique_id=476532375 instance=ExtResource("2_ku2mk")]
+[node name="menu" type="Control"]
 texture_filter = 1
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.9990001
-anchor_bottom = 1.005
-offset_right = 13.152954
-offset_bottom = 12.780029
+theme = ExtResource("1_theme")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_menu")
 
-[node name="MainPanel" type="Control" parent="." unique_id=740112396]
+[node name="MenuBackground" parent="." instance=ExtResource("3_menu_background")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_right = 16.0
+offset_bottom = 10.0
+
+[node name="MainPanel" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -51,77 +39,80 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Title" parent="MainPanel" unique_id=313982728 instance=ExtResource("3_etjwi")]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -146.49997
-offset_top = -242.0
-offset_right = -82.50925
-offset_bottom = -242.0
+[node name="Title" parent="MainPanel" instance=ExtResource("4_title")]
+layout_mode = 0
+offset_left = 417.0
+offset_top = 74.0
+offset_right = 481.0
+offset_bottom = 74.0
 scale = Vector2(0.489, 0.55)
 
-[node name="MarginContainer" type="MarginContainer" parent="MainPanel" unique_id=1492856590]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 6.0
-offset_top = 150.0
-offset_right = 6.0
-offset_bottom = 7.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 400
-theme_override_constants/margin_top = 150
-theme_override_constants/margin_right = 400
+[node name="Gun" type="Sprite2D" parent="MainPanel"]
+position = Vector2(262, 512)
+scale = Vector2(0.235, 0.235)
+texture = ExtResource("5_gun")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainPanel/MarginContainer" unique_id=1816242784]
+[node name="Dev" parent="MainPanel" instance=ExtResource("6_dev")]
+position = Vector2(98, 388)
+scale = Vector2(0.6666667, 0.6666667)
+
+[node name="Bug" type="Sprite2D" parent="MainPanel"]
+position = Vector2(868, 556)
+scale = Vector2(3, 3)
+flip_h = true
+script = ExtResource("7_walker")
+kind = "bug"
+
+[node name="NullPointer" type="Sprite2D" parent="MainPanel"]
+position = Vector2(962, 500)
+scale = Vector2(3, 3)
+flip_h = true
+script = ExtResource("7_walker")
+kind = "null_pointer"
+
+[node name="InfiniteLoop" type="Sprite2D" parent="MainPanel"]
+position = Vector2(1040, 566)
+scale = Vector2(3, 3)
+flip_h = true
+script = ExtResource("7_walker")
+kind = "infinite_loop"
+
+[node name="Buttons" type="VBoxContainer" parent="MainPanel"]
+layout_mode = 0
+offset_left = 396.0
+offset_top = 382.0
+offset_right = 756.0
+offset_bottom = 566.0
+
+[node name="PlayButton" type="Button" parent="MainPanel/Buttons"]
+custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-theme_override_constants/separation = 30
-alignment = 1
+text = "Jugar"
+script = ExtResource("8_neon_button")
 
-[node name="PlayButton" type="Button" parent="MainPanel/MarginContainer/VBoxContainer" unique_id=1091447994]
-texture_filter = 1
-clip_contents = true
-custom_minimum_size = Vector2(200, 50)
+[node name="SettingsButton" type="Button" parent="MainPanel/Buttons"]
+custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.1764706, 1, 0.94509804, 1)
-theme_override_fonts/font = ExtResource("4_puqa6")
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxTexture_ku2mk")
-theme_override_styles/hover = SubResource("StyleBoxTexture_34jek")
-text = "PLAY"
+text = "Opciones"
+script = ExtResource("8_neon_button")
 
-[node name="SettingsButton" type="Button" parent="MainPanel/MarginContainer/VBoxContainer" unique_id=503327817]
-texture_filter = 1
-custom_minimum_size = Vector2(200, 50)
+[node name="QuitButton" type="Button" parent="MainPanel/Buttons"]
+custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.1764706, 1, 0.94509804, 1)
-theme_override_fonts/font = ExtResource("4_puqa6")
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxTexture_puqa6")
-theme_override_styles/hover = SubResource("StyleBoxTexture_0l81c")
-text = "OPTIONS
-"
+text = "Salir"
+script = ExtResource("8_neon_button")
 
-[node name="QuitButton" type="Button" parent="MainPanel/MarginContainer/VBoxContainer" unique_id=1552566290]
-texture_filter = 1
-clip_contents = true
-custom_minimum_size = Vector2(200, 50)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.1764706, 1, 0.94509804, 1)
-theme_override_fonts/font = ExtResource("4_puqa6")
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxTexture_wksr7")
-theme_override_styles/hover = SubResource("StyleBoxTexture_bro2n")
-text = "EXIT
-"
+[node name="BestTime" type="Label" parent="MainPanel"]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 572.0
+offset_right = 776.0
+offset_bottom = 606.0
+text = "Mejor tiempo  4:12"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="OptionsPanel" type="Control" parent="." unique_id=931583844]
+[node name="OptionsPanel" type="Control" parent="."]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -130,9 +121,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Opciones" parent="OptionsPanel" unique_id=1684543358 instance=ExtResource("4_158mb")]
+[node name="Opciones" parent="OptionsPanel" instance=ExtResource("9_opciones")]
 layout_mode = 1
 
-[connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
-[connection signal="pressed" from="MainPanel/MarginContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="MainPanel/Buttons/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="MainPanel/Buttons/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="MainPanel/Buttons/QuitButton" to="." method="_on_quit_button_pressed"]

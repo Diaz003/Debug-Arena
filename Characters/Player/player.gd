@@ -40,7 +40,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		dev.play_idle_animation()
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int, from := "bug") -> void:
 	if health <= 0 or safe_time > 0.0:
 		return
 
@@ -54,6 +54,7 @@ func take_damage(amount: int) -> void:
 	shake(6.0)
 
 	if health == 0:
+		GameState.killer = from
 		died.emit()
 
 func heal(amount: int) -> void:

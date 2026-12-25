@@ -5,6 +5,7 @@
 
 [node name="MusicPlayer" type="AudioStreamPlayer" unique_id=1263202583]
 stream = ExtResource("1_farvl")
+volume_db = -50.0
 autoplay = true
 bus = &"Music"
 script = ExtResource("2_l168q")

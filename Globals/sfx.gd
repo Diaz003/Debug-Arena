@@ -1,15 +1,16 @@
 extends Node
-# Los sonidos cortos. Van por el mismo canal que la música: la barra de Opciones los sube y los baja a todos
+# Los sonidos cortos. En Opciones llevan su propio volumen, aparte de la música
 
-const SOUNDS := ["shoot", "hit", "kill", "hurt", "wave", "vanish", "warn", "spit", "boss"]
+const SOUNDS := ["shoot", "hit", "kill", "hurt", "wave", "vanish", "warn", "spit", "boss", "move", "click"]
 
 var players := {}
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS   # los de los botones también suenan en la pausa
 	for sound in SOUNDS:
 		var speaker := AudioStreamPlayer.new()
 		speaker.stream = load("res://Audio/sfx/%s.wav" % sound)
-		speaker.bus = &"Music"
+		speaker.bus = &"Sounds"
 		speaker.max_polyphony = 3   # para que un disparo no corte al anterior
 		add_child(speaker)
 		players[sound] = speaker

@@ -10,6 +10,7 @@ const WARNING := 0.6   # segundos que parpadea antes de aparecer
 @export var max_health: int = 3
 @export var damage: int = 15
 @export var color := Color(0.35, 0.1, 0.6)   # el de los trozos que suelta al morir
+var kind := "bug"         # cuál de ellos es: se lo dice BugsSpawner
 var health: int = 0
 var awake := false        # mientras aparece no hace daño ni lo recibe
 var appear_in := 0.0
@@ -44,7 +45,7 @@ func _physics_process(delta: float) -> void:
 
 	# Mientras te toca, te quita vida: antes solo contaba el primer golpe
 	if hit_area.overlaps_body(player):
-		player.take_damage(damage)
+		player.take_damage(damage, kind)
 
 # Cada enemigo cambia esta función: hacia dónde va y a qué velocidad
 func _next_velocity(_delta: float) -> Vector2:

@@ -1,86 +1,85 @@
 [gd_scene format=3 uid="uid://flndab53meod"]
 
-[ext_resource type="Script" uid="uid://cagiceyg6vand" path="res://Scenes/pause/pause_menu.gd" id="1_ltd3m"]
-[ext_resource type="Texture2D" uid="uid://dfk4vhhym2vbl" path="res://Scenes/pause/pause.png" id="2_cp1wy"]
-[ext_resource type="PackedScene" uid="uid://dlg0p3fm8doel" path="res://Scenes/opciones/opciones.tscn" id="2_jfm1e"]
-[ext_resource type="FontFile" uid="uid://biev7coe5ekht" path="res://Letter/ARCADECLASSIC.TTF" id="3_ekso2"]
-[ext_resource type="Texture2D" uid="uid://cqick4oa35ns3" path="res://UI/Buttons/boton_normal.png" id="4_peg22"]
-[ext_resource type="Texture2D" uid="uid://c7ui3ap2nl1bf" path="res://UI/Buttons/boton_hover.png" id="5_77o4x"]
+[ext_resource type="Script" uid="uid://cagiceyg6vand" path="res://Scenes/pause/pause_menu.gd" id="1_pause_menu"]
+[ext_resource type="Texture2D" uid="uid://dfk4vhhym2vbl" path="res://Scenes/pause/pause.png" id="2_pause"]
+[ext_resource type="Theme" path="res://UI/theme.tres" id="3_theme"]
+[ext_resource type="Script" uid="uid://dfe7x2ufxpiip" path="res://UI/Buttons/neon_button.gd" id="4_neon_button"]
+[ext_resource type="PackedScene" uid="uid://dlg0p3fm8doel" path="res://Scenes/opciones/opciones.tscn" id="5_opciones"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4utom"]
-atlas = ExtResource("2_cp1wy")
+atlas = ExtResource("2_pause")
 region = Rect2(0, 0, 682, 235)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hbwer"]
-atlas = ExtResource("2_cp1wy")
+atlas = ExtResource("2_pause")
 region = Rect2(0, 235, 682, 235)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ekso2"]
-atlas = ExtResource("2_cp1wy")
+atlas = ExtResource("2_pause")
 region = Rect2(0, 470, 682, 235)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_peg22"]
-atlas = ExtResource("2_cp1wy")
+atlas = ExtResource("2_pause")
 region = Rect2(0, 705, 682, 235)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_77o4x"]
-atlas = ExtResource("2_cp1wy")
+atlas = ExtResource("2_pause")
 region = Rect2(682, 0, 682, 235)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jt3ok"]
-atlas = ExtResource("2_cp1wy")
+atlas = ExtResource("2_pause")
 region = Rect2(682, 235, 682, 235)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dfr0s"]
-atlas = ExtResource("2_cp1wy")
+atlas = ExtResource("2_pause")
 region = Rect2(682, 470, 682, 235)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pjs0s"]
-atlas = ExtResource("2_cp1wy")
+atlas = ExtResource("2_pause")
 region = Rect2(682, 705, 682, 235)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w752u"]
-atlas = ExtResource("2_cp1wy")
+atlas = ExtResource("2_pause")
 region = Rect2(1364, 0, 682, 235)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_80166"]
-atlas = ExtResource("2_cp1wy")
+atlas = ExtResource("2_pause")
 region = Rect2(1364, 235, 682, 235)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_15ug1"]
-atlas = ExtResource("2_cp1wy")
+atlas = ExtResource("2_pause")
 region = Rect2(1364, 470, 682, 235)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wmwk0"]
-atlas = ExtResource("2_cp1wy")
+atlas = ExtResource("2_pause")
 region = Rect2(1364, 705, 682, 235)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r3p20"]
-atlas = ExtResource("2_cp1wy")
+atlas = ExtResource("2_pause")
 region = Rect2(2046, 0, 682, 235)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mwlkw"]
-atlas = ExtResource("2_cp1wy")
+atlas = ExtResource("2_pause")
 region = Rect2(2046, 235, 682, 235)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2my5f"]
-atlas = ExtResource("2_cp1wy")
+atlas = ExtResource("2_pause")
 region = Rect2(2046, 470, 682, 235)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ja66g"]
-atlas = ExtResource("2_cp1wy")
+atlas = ExtResource("2_pause")
 region = Rect2(2046, 705, 682, 235)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_14e0k"]
-atlas = ExtResource("2_cp1wy")
+atlas = ExtResource("2_pause")
 region = Rect2(2728, 0, 682, 235)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ila1a"]
-atlas = ExtResource("2_cp1wy")
+atlas = ExtResource("2_pause")
 region = Rect2(2728, 235, 682, 235)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d7tea"]
-atlas = ExtResource("2_cp1wy")
+atlas = ExtResource("2_pause")
 region = Rect2(2728, 470, 682, 235)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_uyk57"]
@@ -149,102 +148,80 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jt3ok"]
-texture = ExtResource("4_peg22")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dfr0s"]
-texture = ExtResource("5_77o4x")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pjs0s"]
-texture = ExtResource("4_peg22")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w752u"]
-texture = ExtResource("5_77o4x")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_80166"]
-texture = ExtResource("4_peg22")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_15ug1"]
-texture = ExtResource("5_77o4x")
-
-[node name="PauseMenu" type="Control" unique_id=1241082772]
+[node name="PauseMenu" type="Control"]
 process_mode = 2
+texture_filter = 1
+theme = ExtResource("3_theme")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_ltd3m")
+script = ExtResource("1_pause_menu")
 
-[node name="Dim" type="ColorRect" parent="." unique_id=2010970811]
+[node name="Dim" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.35686275)
+color = Color(0.01, 0.02, 0.05, 0.72)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1388728275]
-process_mode = 3
+[node name="PausePanel" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="AnimatedSprite2D" parent="PausePanel"]
 texture_filter = 1
-position = Vector2(581, 209)
+position = Vector2(581, 200)
+scale = Vector2(1.0, 1.0)
 sprite_frames = SubResource("SpriteFrames_uyk57")
 animation = &"Animated"
 autoplay = "Animated"
-frame = 18
-frame_progress = 1.0
 speed_scale = 1.5
 
-[node name="ButtonsBox" type="VBoxContainer" parent="." unique_id=788635438]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 411.0
-offset_top = 175.0
-offset_right = -389.0
-offset_bottom = 25.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 30
-alignment = 1
+[node name="Buttons" type="VBoxContainer" parent="PausePanel"]
+layout_mode = 0
+offset_left = 396.0
+offset_top = 326.0
+offset_right = 756.0
+offset_bottom = 514.0
 
-[node name="ResumeButton" type="Button" parent="ButtonsBox" unique_id=1829902316]
-texture_filter = 1
-custom_minimum_size = Vector2(200, 50)
+[node name="ResumeButton" type="Button" parent="PausePanel/Buttons"]
+custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.1764706, 1, 0.94509804, 1)
-theme_override_fonts/font = ExtResource("3_ekso2")
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxTexture_jt3ok")
-theme_override_styles/hover = SubResource("StyleBoxTexture_dfr0s")
-text = "BACK TO GAME"
+text = "Seguir"
+script = ExtResource("4_neon_button")
 
-[node name="OptionsButton" type="Button" parent="ButtonsBox" unique_id=33440598]
-texture_filter = 1
-custom_minimum_size = Vector2(200, 50)
+[node name="OptionsButton" type="Button" parent="PausePanel/Buttons"]
+custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.1764706, 1, 0.94509804, 1)
-theme_override_fonts/font = ExtResource("3_ekso2")
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxTexture_pjs0s")
-theme_override_styles/hover = SubResource("StyleBoxTexture_w752u")
-text = "OPTIONS"
+text = "Opciones"
+script = ExtResource("4_neon_button")
 
-[node name="MenuButton" type="Button" parent="ButtonsBox" unique_id=391649445]
-texture_filter = 1
-custom_minimum_size = Vector2(200, 50)
+[node name="MenuButton" type="Button" parent="PausePanel/Buttons"]
+custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.1764706, 1, 0.94509804, 1)
-theme_override_fonts/font = ExtResource("3_ekso2")
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxTexture_80166")
-theme_override_styles/hover = SubResource("StyleBoxTexture_15ug1")
-text = "MENU"
+text = "Salir al menú"
+script = ExtResource("4_neon_button")
 
-[node name="OptionsPanel" type="Control" parent="." unique_id=970280834]
+[node name="Keys" type="Label" parent="PausePanel"]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 560.0
+offset_right = 976.0
+offset_bottom = 596.0
+text = "WASD te mueve  ·  Ratón apunta  ·  Clic o espacio dispara"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OptionsPanel" type="Control" parent="."]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -253,9 +230,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Opciones" parent="OptionsPanel" unique_id=1684543358 instance=ExtResource("2_jfm1e")]
+[node name="Opciones" parent="OptionsPanel" instance=ExtResource("5_opciones")]
 layout_mode = 1
 
-[connection signal="pressed" from="ButtonsBox/ResumeButton" to="." method="_on_resume_button_pressed"]
-[connection signal="pressed" from="ButtonsBox/OptionsButton" to="." method="_on_options_button_pressed"]
-[connection signal="pressed" from="ButtonsBox/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="PausePanel/Buttons/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="PausePanel/Buttons/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="PausePanel/Buttons/MenuButton" to="." method="_on_menu_button_pressed"]
