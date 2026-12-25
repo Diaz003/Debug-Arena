@@ -1,5 +1,5 @@
 extends Node
-var return_scene_path: String = "res://Scenes/menu.tscn"
+var return_scene_path: String = "res://Scenes/menu/menu.tscn"
 var tutorial_shown: bool = false
 
 var current_level: int = 1

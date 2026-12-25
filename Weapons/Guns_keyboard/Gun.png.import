@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbjuefja78diy"
-path="res://.godot/imported/AnimacionPistola.png-e5bf22240b1ab0fbc8dec09b5ea7282f.ctex"
+uid="uid://dsf2lwoy3pjps"
+path="res://.godot/imported/Gun.png-708b7a2bc9516ab2aa0a3c8d4d9fd532.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Wearpons/Guns_keyboard/AnimacionPistola.png"
-dest_files=["res://.godot/imported/AnimacionPistola.png-e5bf22240b1ab0fbc8dec09b5ea7282f.ctex"]
+source_file="res://Weapons/Guns_keyboard/Gun.png"
+dest_files=["res://.godot/imported/Gun.png-708b7a2bc9516ab2aa0a3c8d4d9fd532.ctex"]
 
 [params]
 

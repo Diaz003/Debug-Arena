@@ -2,6 +2,8 @@ extends CanvasLayer
 
 @onready var fade: ColorRect = $Fade
 
+var changing := false   # para que dos clics seguidos no cambien de escena dos veces
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	fade.visible = false
@@ -9,6 +11,9 @@ func _ready() -> void:
 
 
 func fade_to_scene(target_scene: String) -> void:
+	if changing:
+		return
+	changing = true
 	fade.visible = true
 	fade.modulate.a = 0.0
 
@@ -17,6 +22,7 @@ func fade_to_scene(target_scene: String) -> void:
 	await tween.finished
 
 	get_tree().change_scene_to_file(target_scene)
+	changing = false
 	await fade_in()
 
 func fade_in() -> void:

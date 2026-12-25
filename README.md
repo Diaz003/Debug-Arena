@@ -1,107 +1,55 @@
 # Debug Arena
 
-Debug Arena es un juego 2D de acción por oleadas desarrollado en Godot. El jugador controla a un desarrollador atrapado dentro de su propio código, que debe enfrentarse a bugs y errores del sistema para poder escapar.
+Juego 2D de disparos hecho con Godot 4. Eres un programador atrapado en su propio código: acaba con los bugs antes de que acaben contigo.
 
-El proyecto está diseñado como un juego compacto y alcanzable, centrado en mecánicas claras, combate rápido y progresión por oleadas.
+![Una partida: el programador, armado con un teclado, y cinco bugs](docs/partida.webp)
 
----
+## Cómo se juega
 
-## 🎮 Características principales
+| Qué | Con qué |
+|---|---|
+| Moverse | W A S D |
+| Apuntar | Ratón |
+| Disparar | Clic izquierdo o espacio |
+| Pausa | ESC |
 
-- Vista 2D top-down
-- Combate por oleadas en una única arena
-- Apuntado con ratón y disparo automático
-- Progresión de dificultad
-- Jefe final
-- Estilo pixel art inspirado en The Binding of Isaac
+Salen cinco bugs y cada uno aguanta tres tiros. Mientras te tocan, te quitan vida. Si acabas con todos, ganas.
 
----
+## Cómo se abre
 
-## 🧠 Enemigos
+1. Descarga [Godot 4.6](https://godotengine.org/download) o más nuevo. Es gratis.
+2. Pulsa *Import* y elige el `project.godot` de esta carpeta.
+3. Dale a ▶.
 
-- **Bug básico**  
-  Enemigo estándar, lento y con poca vida.
+## Qué falta
 
-- **NullPointer**  
-  Movimiento irregular y aparición/desaparición breve.
+Está hecha la primera oleada. Quedan las siguientes, los otros dos enemigos (*NullPointer* e *Infinite Loop*) y el jefe, *Segmentation Fault*.
 
-- **Infinite Loop**  
-  Enemigo rápido que obliga al jugador a moverse constantemente.
+## Créditos
 
-- **Segmentation Fault (Boss)**  
-  Jefe final con gran cantidad de vida y daño elevado.
-
----
-
-## 🕹️ Controles
-
-- **Movimiento:** WASD  
-- **Apuntar:** Ratón  
-- **Disparo:** Automático / Click izquierdo  
-- **Pausa:** ESC
-
----
-
-## 🛠️ Tecnologías utilizadas
-
-- **Motor:** Godot Engine 4  
-- **Lenguaje:** GDScript  
-- **Estilo:** 2D Pixel Art  
-
----
-
-## 🎵 Créditos (audio)
-
-### Música de menú
+**Música del menú**
 - "Películas y efectos especiales - Drone hostile alien lands ambient background track"  
   Fuente: Pixabay  
   Enlace: [https://pixabay.com/es/sound-effects/pel%c3%adculas-y-efectos-especiales-drone-hostile-alien-lands-ambient-background-track-376124/](https://pixabay.com/es/sound-effects/pel%c3%adculas-y-efectos-especiales-drone-hostile-alien-lands-ambient-background-track-376124/)
 
-### Música de juego
+**Música del juego**
 - "Neon Dreams"  
   Fuente: Pixabay  
   Enlace: [https://pixabay.com/music/techno-trance-neon-dreams-227580/](https://pixabay.com/music/techno-trance-neon-dreams-227580/)
 
-### Sonido de Game Over
+**Sonido de derrota**
 - "Musical Game Over"  
   Autor: [calango_fx_official](https://pixabay.com/es/users/calango_fx_official-52172903/)  
   Fuente: Pixabay  
   Enlace: https://pixabay.com/es/sound-effects/musical-game-over-401236/
 
-### Sonido de victoria
+**Sonido de victoria**
 - "Jingle_Win_00.wav" – [LittleRobotSoundFactory](https://freesound.org/people/LittleRobotSoundFactory/) (Freesound)  
   Enlace: https://freesound.org/people/LittleRobotSoundFactory/sounds/270528/
 
----
-
-## 🎨 Créditos gráficos y tipografías
-
-### Fuente principal
-
-- **ArcadeClassic**  
-  Diseñador: Yuji Oshimoto  
-  Licencia: Consultar en la página oficial  
-  Fuente: https://www.1001fonts.com/arcadeclassic-font.html
+**Letra**
+- ArcadeClassic, de Jakob Fischer ([pizzadude.dk](https://www.pizzadude.dk))
 
 ---
 
-## 📁 Estado del proyecto
-
-Proyecto en desarrollo como trabajo académico.  
-El código se actualiza de forma regular para reflejar el progreso diario.
-
----
-
-## 🔗 Enlaces
-
-- Repositorio GitHub:  
-  [https://github.com/Diaz003](https://github.com/Diaz003)
-
-- Página de itch.io:  
-  [https://itch.io/profile/diaz003](https://itch.io/profile/diaz003)
-
----
-
-## 📌 Notas
-
-Este proyecto prioriza la jugabilidad funcional y un alcance realista, evitando sistemas complejos como mapas extensos, inventarios avanzados o multijugador.
+Hecho como trabajo de clase.

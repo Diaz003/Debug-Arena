@@ -5,7 +5,9 @@ signal died
 
 @export var speed: float = 300.0
 @export var max_health: int = 100
+@export var hit_pause: float = 0.7   # segundos a salvo después de cada golpe
 var health: int = 100
+var safe_time := 0.0
 
 @onready var dev := $dev
 @onready var anim: AnimatedSprite2D = $dev/AnimatedSprite2D
@@ -16,7 +18,9 @@ func _ready() -> void:
 	health = max_health
 	health_changed.emit(health, max_health)
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	safe_time = maxf(safe_time - delta, 0.0)
+
 	var direction := Input.get_vector("izquierda", "derecha", "delante", "atras")
 	velocity = direction * speed
 	move_and_slide()
@@ -31,9 +35,10 @@ func _physics_process(_delta: float) -> void:
 		dev.play_idle_animation()
 
 func take_damage(amount: int) -> void:
-	if health <= 0:
+	if health <= 0 or safe_time > 0.0:
 		return
 
+	safe_time = hit_pause
 	health -= amount
 	if health < 0:
 		health = 0

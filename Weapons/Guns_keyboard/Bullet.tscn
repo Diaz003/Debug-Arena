@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cxq8mowf1ordo"]
 
-[ext_resource type="Script" uid="uid://duh05ssy1acg1" path="res://Wearpons/Guns_keyboard/bullet.gd" id="1_trf6g"]
+[ext_resource type="Script" uid="uid://duh05ssy1acg1" path="res://Weapons/Guns_keyboard/bullet.gd" id="1_trf6g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_trf6g"]
 size = Vector2(8, 8)

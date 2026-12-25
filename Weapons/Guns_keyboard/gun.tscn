@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cr4jukpfcmwcd"]
 
-[ext_resource type="Script" uid="uid://x6pq26pgkpxc" path="res://Wearpons/Guns_keyboard/gun.gd" id="1_va3sw"]
-[ext_resource type="Texture2D" uid="uid://dsf2lwoy3pjps" path="res://Wearpons/Guns_keyboard/Gun.png" id="2_x0x6r"]
+[ext_resource type="Script" uid="uid://x6pq26pgkpxc" path="res://Weapons/Guns_keyboard/gun.gd" id="1_va3sw"]
+[ext_resource type="Texture2D" uid="uid://dsf2lwoy3pjps" path="res://Weapons/Guns_keyboard/Gun.png" id="2_x0x6r"]
 
 [sub_resource type="Animation" id="Animation_x0x6r"]
 length = 0.001

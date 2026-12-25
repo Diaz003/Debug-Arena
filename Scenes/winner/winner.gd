@@ -4,12 +4,14 @@ extends Control
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	sfx_player.play()
+	visibility_changed.connect(_play_when_visible)
+	_play_when_visible()
+
+# La partida lo lleva dentro, escondido: el sonido espera a que se vea
+func _play_when_visible() -> void:
+	if is_visible_in_tree():
+		sfx_player.play()
 
 func _on_exit_button_pressed() -> void:
-	var main := get_tree().get_first_node_in_group("main")  
-	if main and ("game_ended" in main):
-		main.game_ended = true
-
 	get_tree().paused = false
 	await SceneTransition.fade_to_scene("res://Scenes/menu/menu.tscn")

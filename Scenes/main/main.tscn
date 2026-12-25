@@ -8,7 +8,6 @@
 [ext_resource type="Script" uid="uid://y62rft1oql55" path="res://Scenes/main/bugs_spawner.gd" id="5_brlrh"]
 [ext_resource type="PackedScene" uid="uid://c4xjytgj5gyfw" path="res://Characters/enemy/Bug.tscn" id="6_4jhlv"]
 [ext_resource type="PackedScene" uid="uid://doo33h7xoissl" path="res://Scenes/winner/winner.tscn" id="7_b3x3g"]
-[ext_resource type="PackedScene" uid="uid://gmjj1nyug5ls" path="res://Scenes/loser/loser.tscn" id="9_8lqer"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(1316.5, 79.25)
@@ -81,8 +80,3 @@ bug_scene = ExtResource("6_4jhlv")
 visible = false
 
 [node name="WinnerUI" parent="WinnerOverlay" unique_id=928980744 instance=ExtResource("7_b3x3g")]
-
-[node name="LoserOverlay" type="CanvasLayer" parent="." unique_id=176152415]
-visible = false
-
-[node name="LoserUI" parent="LoserOverlay" unique_id=454946661 instance=ExtResource("9_8lqer")]

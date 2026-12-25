@@ -278,5 +278,4 @@ frame_progress = 0.7808747
 speed_scale = 1.35
 
 [connection signal="pressed" from="VBoxContainer/FullscreenButton" to="." method="_on_fullscreen_button_pressed"]
-[connection signal="pressed" from="VBoxContainer/BackButton" to="." method="_on_quit_options_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://csb6n0h8xbr2d" path="res://Characters/Player/player.gd" id="1_kqmy0"]
 [ext_resource type="PackedScene" uid="uid://bqd1aqb03ljcb" path="res://Characters/Dev/Movimientos/dev.tscn" id="2_kqmy0"]
-[ext_resource type="PackedScene" uid="uid://cr4jukpfcmwcd" path="res://Wearpons/Guns_keyboard/gun.tscn" id="3_cue0d"]
+[ext_resource type="PackedScene" uid="uid://cr4jukpfcmwcd" path="res://Weapons/Guns_keyboard/gun.tscn" id="3_cue0d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kqmy0"]
 size = Vector2(102.49999, 171)

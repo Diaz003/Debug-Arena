@@ -10,19 +10,20 @@ config_version=5
 
 [application]
 
-config/name="Dev_Arena"
+config/name="Debug Arena"
+run/main_scene="res://Scenes/menu/menu.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
 [audio]
 
-buses/default_bus_layout="uid://d4fly6fk8h35d"
+buses/default_bus_layout="res://default_bus_layout.tres"
 
 [autoload]
 
-MusicPlayer="*uid://b35m21mgfrcgw"
-GameState="*uid://ctwt8bq8meqja"
-SceneTransition="*uid://c6r8lkhbh8pj0"
+MusicPlayer="*res://Audio/music_player.tscn"
+GameState="*res://Globals/game_state.gd"
+SceneTransition="*res://Globals/SceneTransition.tscn"
 
 [display]
 

@@ -64,5 +64,3 @@ shape = SubResource("RectangleShape2D_3fryb")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" unique_id=1874561981]
 position = Vector2(34.5, 31.5)
 shape = SubResource("RectangleShape2D_acv1r")
-
-[connection signal="body_entered" from="HitArea" to="." method="_on_hit_area_body_entered"]

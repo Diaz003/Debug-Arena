@@ -27,5 +27,4 @@ grow_vertical = 2
 min_value = -40.0
 max_value = 0.0
 
-[connection signal="value_changed" from="HSlider" to="." method="_on_HSlider_value_changed"]
 [connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]
